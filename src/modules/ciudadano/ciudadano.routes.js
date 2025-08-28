@@ -19,13 +19,16 @@ const ciudadanoValidation = [
   body('fecha_nacimiento').optional().isDate().withMessage('Formato de fecha inválido'),
 ];
 
-// Rutas públicas
-router.get("/", getCiudadanos);
-router.get("/:id", param("id").isInt().withMessage("ID inválido"), getCiudadano);
+// Rutas públicas (para testing sin autenticación)
+router.get("/public", getCiudadanos);                                           // Lista pública
+router.get("/public/:id", param("id").isInt().withMessage("ID inválido"), getCiudadano); // Ver ciudadano público
+router.post("/public", ciudadanoValidation, createCiudadano);                    // Crear público
 
-// Rutas protegidas con JWT
-router.post("/", ciudadanoValidation, createCiudadano);
-router.put("/:id", param("id").isInt(), ciudadanoValidation, updateCiudadano);
-router.delete("/:id", param("id").isInt(), deleteCiudadano);
+// Rutas protegidas con autenticación
+router.get("/", requireAuth, getCiudadanos);
+router.get("/:id", requireAuth, param("id").isInt().withMessage("ID inválido"), getCiudadano);
+router.post("/", requireAuth, ciudadanoValidation, createCiudadano);
+router.put("/:id", requireAuth, param("id").isInt(), ciudadanoValidation, updateCiudadano);
+router.delete("/:id", requireAuth, param("id").isInt(), deleteCiudadano);
 
 export default router;

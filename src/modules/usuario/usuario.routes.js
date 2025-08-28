@@ -69,19 +69,23 @@ const vLogin = [
 ];
 
 // ——— Rutas ———
-// Protege lo que deba estar autenticado (ajústalo a tu gusto)
-router.get('/', getUsuarios);
-router.get('/:id', vIdParam, getUsuario);
-router.post('/', vCrear, createUsuario);
-router.post('/login', vLogin, authUsuario);
+// Rutas públicas (sin autenticación)
+router.post('/register', vCrear, createUsuario);                    // Registro público
+router.post('/login', vLogin, authUsuario);                         // Login público
+router.get('/public', getUsuarios);                                 // Lista pública para testing
+
+// Rutas protegidas (requieren autenticación)
+router.get('/', requireAuth, authorize('admin','gestor','policia'), getUsuarios);
+router.get('/:id', requireAuth, vIdParam, getUsuario);
+router.post('/', requireAuth, authorize('admin','gestor'), vCrear, createUsuario);
 router.post('/subirImagen/:id',
-  vIdParam, subir.single('file0'), subirImagen
+  requireAuth, vIdParam, subir.single('file0'), subirImagen
 );
 router.put('/:id',
-  vIdParam, vActualizar, updateUsuario
+  requireAuth, authorize('admin','gestor'), vIdParam, vActualizar, updateUsuario
 );
 router.delete('/:id',
-  vIdParam, deleteUsuario
+  requireAuth, authorize('admin'), vIdParam, deleteUsuario
 );
 
 export default router;

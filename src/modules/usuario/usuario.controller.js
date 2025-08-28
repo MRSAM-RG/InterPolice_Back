@@ -176,7 +176,6 @@ export async function authUsuario(req, res) {
     if (!usuario) {
       console.log('❌ Database authentication failed - trying mock authentication...');
       
-      // Try mock authentication
       try {
         console.log('🔄 Attempting mock authentication for:', correo_usuario);
         const mockResult = await mockLogin(correo_usuario, password_usuario);
@@ -210,7 +209,6 @@ export async function authUsuario(req, res) {
   } catch (error) {
     console.error('❌ authUsuario unexpected error:', error.message);
     
-    // Final fallback to mock authentication
     try {
       const { correo_usuario, password_usuario } = matchedData(req, { locations: ['body'] });
       console.log('🔄 Final fallback - attempting mock authentication for:', correo_usuario);
@@ -240,7 +238,6 @@ export async function subirImagen(req, res) {
     const existe = await usuarioModel.getUsuarioByIdBD(idUsuario);
     if (!existe) return res.status(404).json({ error: 'Usuario no encontrado' });
 
-    // Multer ya filtró mimetype; aquí sólo guardamos nombre (evitar path traversal)
     const nombre = req.file.filename;
     const result = await usuarioModel.updateImagenBD(nombre, idUsuario);
 

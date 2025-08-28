@@ -68,8 +68,8 @@ app.use((error, req, res, next) => {
 });
 
 // Start server only if this file is run directly
-const PORT = process.env.PORT || 3306;
-app.listen(PORT, () => {
+const PORT = process.env.PORT || 4101;
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 InterPolice Backend running on port ${PORT}`);
   console.log(`📊 Health check: http://localhost:${PORT}`);
   console.log(`🔗 Database: ${process.env.DB_NAME}`);
