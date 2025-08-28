@@ -22,7 +22,6 @@ const ciudadanoValidation = [
 // Rutas públicas (para testing sin autenticación)
 router.get("/public", getCiudadanos);                                           // Lista pública
 router.get("/public/:id", param("id").isInt().withMessage("ID inválido"), getCiudadano); // Ver ciudadano público
-router.post("/public", ciudadanoValidation, createCiudadano);                    // Crear público
 
 // Rutas protegidas con autenticación
 router.get("/", requireAuth, getCiudadanos);

@@ -70,7 +70,6 @@ const vLogin = [
 
 // ——— Rutas ———
 // Rutas públicas (sin autenticación)
-router.post('/register', vCrear, createUsuario);                    // Registro público
 router.post('/login', vLogin, authUsuario);                         // Login público
 router.get('/public', getUsuarios);                                 // Lista pública para testing
 
